@@ -1,0 +1,19 @@
+configuration:
+  mac_address:
+    name: Mac address
+    description: The IP address of the Mac that runs Claude. install.sh fills this in.
+  mac_host_key:
+    name: Mac identity
+    description: The Mac's own SSH key, so that nothing else can pose as it. install.sh fills this in.
+  repository:
+    name: GitHub repository
+    description: Where your configuration is kept, such as git@github.com:you/ha-config.git.
+  phone:
+    name: Phone
+    description: The notify action for your phone, such as notify.mobile_app_my_iphone.
+  user:
+    name: Your user
+    description: The only Home Assistant user who may use this. Empty means the owner.
+  idle_minutes:
+    name: Idle minutes
+    description: How long Claude stays ready after its last answer.

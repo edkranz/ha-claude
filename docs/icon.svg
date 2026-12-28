@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="A house in a speech bubble">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd0f0"/><stop offset="1" stop-color="#1f7fb8"/></linearGradient></defs>
+  <path fill="url(#g)" d="M56 20h144a36 36 0 0 1 36 36v112a36 36 0 0 1-36 36h-76l-46 38a6 6 0 0 1-10-5v-33H56a36 36 0 0 1-36-36V56a36 36 0 0 1 36-36z"/>
+  <path fill="#fff" d="M121 55a10 10 0 0 1 14 0l55 50a8 8 0 0 1-5 14h-9v42a9 9 0 0 1-9 9h-24v-32a6 6 0 0 0-6-6h-18a6 6 0 0 0-6 6v32H89a9 9 0 0 1-9-9v-42h-9a8 8 0 0 1-5-14z"/>
+</svg>
