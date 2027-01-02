@@ -11,11 +11,11 @@ import { Requests } from './requests.js';
 import { Restarter } from './restart.js';
 import { buildServer } from './tools.js';
 
-export function buildApp({ config, store, ha, repo, mac, panel, owner, log, restart = {}, newSession = (options) => new ClaudeSession(options), version = CLAUDE_VERSION }) {
+export function buildApp({ config, store, ha, repo, mac, slug, owner, log, restart = {}, newSession = (options) => new ClaudeSession(options), version = CLAUDE_VERSION }) {
   const attachments = path.join(config.data, 'attachments');
   const restarter = new Restarter({ ha, repo, store, log, ...restart });
   const deployer = new Deployer({ repo, ha, store, lock: new DeployLock(config.live), restarter, log });
-  const notify = new Notifier({ ha, store, phone: config.phone, panel, log });
+  const notify = new Notifier({ ha, store, phone: config.phone, slug, log });
   const toolContext = (chat) => ({ chat, store, ha, mac, repo, deployer, requests, live: config.live, sync: (id) => chats.sync(id) });
   const newServer = (chat) => buildServer(toolContext(chat));
   const chats = new Chats({ store, mac, repo, deployer, notify, newSession, newServer, version, attachments, idleMinutes: config.idleMinutes, log });

@@ -49,7 +49,7 @@ async function findOwner() {
 }
 
 const { data } = await until('Supervisor', () => ha.rest('GET', '/addons/self/info', undefined, { base: config.supervisor }));
-const app = buildApp({ config, store, ha, repo, mac, panel: `/${data.slug}`, owner: () => owner, log });
+const app = buildApp({ config, store, ha, repo, mac, slug: data.slug, owner: () => owner, log });
 await repo.init();
 
 // An unfinished deploy comes first: Home Assistant itself may be down because of it.

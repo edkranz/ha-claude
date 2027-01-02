@@ -73,7 +73,7 @@ try {
   const mac = new Mac({ start: (command) => spawn('/usr/bin/python3', ['-I', new URL('../../mac/launcher.py', import.meta.url).pathname], { env: { PATH: process.env.PATH, HOME: dir, HA_CLAUDE_ROOT: at('mac-home'), HA_CLAUDE_BIN: at('claude'), SSH_ORIGINAL_COMMAND: command } }) });
   const app = buildApp({
     config: { data: at('data'), live: at('live'), proxy: '-', phone: 'notify.mobile_app_test', idleMinutes: 10 },
-    store, ha, repo, mac, panel: '/x', owner: () => null, log: (l) => logs.push(l),
+    store, ha, repo, mac, slug: 'x', owner: () => null, log: (l) => logs.push(l),
     restart: { limit: 25, poll: 1, needed: ['frontend'] },
     newSession: () => ({ ended: false, turn: async () => ({ ok: true }), interrupt: async () => {}, close: () => {} }),
     version: '1.0.0',

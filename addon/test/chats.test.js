@@ -356,6 +356,16 @@ describe('chats', { concurrency: 6 }, () => {
     assert.equal(h.ha.sent.length, 0);
   });
 
+  test('notifications open in the phone app, not its browser', async (t) => {
+    const h = await home(t, { script: async ({ on }) => on.text('Hi') && undefined });
+    const chat = h.app.chats.create().id;
+    h.app.chats.send(chat, 'x');
+    await h.idle(chat);
+    h.store.set('mac', { tokenSavedAt: '2026-01-01T00:00:00Z' });
+    await h.app.notify.remindLogin(Date.parse('2026-12-20T00:00:00Z'));
+    assert.deepEqual(h.ha.sent.map((n) => n.data.url), ['/app/local_claude', '/app/local_claude']);
+  });
+
   test('the login reminder comes after 11 months, once a week', async (t) => {
     const h = await home(t);
     h.store.set('mac', { tokenSavedAt: '2026-01-01T00:00:00Z' });

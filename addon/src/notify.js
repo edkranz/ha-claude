@@ -11,8 +11,10 @@ export class Notifier {
    * @param {string|null} options.phone such as notify.mobile_app_my_phone
    * @param {(chat: string) => boolean} options.watching whether that chat is open on a screen now
    */
-  constructor({ ha, store, phone, panel, log = () => {} }) {
-    Object.assign(this, { ha, store, panel, log });
+  constructor({ ha, store, phone, slug, log = () => {} }) {
+    Object.assign(this, { ha, store, log });
+    // Not the sidebar's own /local_claude: the iPhone app opens every path that starts with /local in the browser.
+    this.page = `/app/${slug}`;
     this.service = phone?.replace(/^notify\./, '') || null;
     this.watching = () => false;
     this.answer = async () => false;
@@ -41,7 +43,7 @@ export class Notifier {
     this.store.set('openNext', chat.id);
     this.store.updateChat(chat.id, { unseen: true });
     try {
-      await this.ha.callService('notify', this.service, { title, message, data: { tag: `ha-claude-${chat.id}`, url: this.panel, group: 'ha-claude', ...extra } });
+      await this.ha.callService('notify', this.service, { title, message, data: { tag: `ha-claude-${chat.id}`, url: this.page, group: 'ha-claude', ...extra } });
     } catch (error) {
       this.log(`Notification: ${error.message}`);
     }
@@ -83,7 +85,7 @@ export class Notifier {
     await this.ha.callService('notify', this.service, {
       title: "Claude's login runs out soon",
       message: 'Run install.sh --login on your computer to save a new one.',
-      data: { tag: 'ha-claude-login', url: this.panel },
+      data: { tag: 'ha-claude-login', url: this.page },
     });
     return true;
   }

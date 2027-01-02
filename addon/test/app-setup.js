@@ -91,7 +91,7 @@ export async function home(t, { script = async () => {}, store = new Store(), fr
   };
   const logs = [];
   const config = { data: w.at('data'), live: w.at('live'), proxy: '127.0.0.1', phone: 'notify.phone', idleMinutes: 10 };
-  const app = buildApp({ config, store, ha, repo: w.repo, mac, panel: '/local_claude', owner: () => 'owner-id', log: (l) => logs.push(l), restart: { poll: 0.02, limit: 0.4, retry: 0.02, patience: 1, visit: ha.visit }, newSession, version, ...on });
+  const app = buildApp({ config, store, ha, repo: w.repo, mac, slug: 'local_claude', owner: () => 'owner-id', log: (l) => logs.push(l), restart: { poll: 0.02, limit: 0.4, retry: 0.02, patience: 1, visit: ha.visit }, newSession, version, ...on });
   const tools = (chat) => Object.fromEntries(buildTools(app.toolContext(chat)).map((tool) => [tool.name, async (input = {}) => {
     const { content, isError } = await tool.handler(input, {});
     return (isError ? 'ERROR ' : '') + content[0].text;
